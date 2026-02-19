@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Walstarweb — Why Your Business Needs a Great Website</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0D0D0D;
+    --cream: #F5F0E8;
+    --accent: #FF4D00;
+    --accent2: #0057FF;
+    --accent3: #00C896;
+    --mid: #1A1A2E;
+    --soft: #E8E3D8;
+  }
+
+  body {
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    width: 900px;
+    margin: 0 auto;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--mid);
+    padding: 56px 64px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(255,77,0,0.25) 0%, transparent 70%);
+    top: -200px; right: -100px;
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(0,87,255,0.2) 0%, transparent 70%);
+    bottom: -100px; left: 100px;
+    border-radius: 50%;
+  }
+  .tag {
+    display: inline-block;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 5px 14px;
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+  .header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 54px;
+    font-weight: 800;
+    line-height: 1.05;
+    color: #fff;
+    position: relative;
+    z-index: 1;
+    max-width: 580px;
+  }
+  .header h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .header-sub {
+    margin-top: 16px;
+    font-size: 16px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+    max-width: 500px;
+    line-height: 1.6;
+  }
+  .brand-pill {
+    position: absolute;
+    top: 48px; right: 64px;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    padding: 10px 20px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    z-index: 2;
+  }
+
+  /* ── STAT STRIP ── */
+  .stat-strip {
+    background: var(--accent);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .stat-item {
+    padding: 28px 24px;
+    border-right: 1px solid rgba(255,255,255,0.2);
+    text-align: center;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.8);
+    margin-top: 6px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── BODY SECTIONS ── */
+  .section {
+    padding: 56px 64px;
+    border-bottom: 1px solid var(--soft);
+  }
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 32px;
+    max-width: 500px;
+  }
+  .section-title span { color: var(--accent2); }
+
+  /* ── STEPS ── */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    background: #fff;
+    border-radius: 6px;
+    padding: 22px 24px;
+    border-left: 4px solid var(--accent2);
+    position: relative;
+  }
+  .step:nth-child(2) { border-left-color: var(--accent); }
+  .step:nth-child(3) { border-left-color: var(--accent3); }
+  .step:nth-child(4) { border-left-color: #9B59B6; }
+  .step:nth-child(5) { border-left-color: #E67E22; }
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--soft);
+    line-height: 1;
+    min-width: 36px;
+  }
+  .step-content {}
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  .step-text {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #444;
+    font-weight: 300;
+  }
+
+  /* ── 3-COL GRID ── */
+  .cards3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .card {
+    background: var(--mid);
+    border-radius: 8px;
+    padding: 28px 24px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    top: -40px; right: -30px;
+    opacity: 0.15;
+  }
+  .card:nth-child(1)::before { background: var(--accent); }
+  .card:nth-child(2)::before { background: var(--accent2); }
+  .card:nth-child(3)::before { background: var(--accent3); }
+  .card-icon {
+    font-size: 28px;
+    margin-bottom: 14px;
+    display: block;
+  }
+  .card-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .card:nth-child(1) .card-num { color: var(--accent); }
+  .card:nth-child(2) .card-num { color: #6B9FFF; }
+  .card:nth-child(3) .card-num { color: var(--accent3); }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #fff;
+  }
+  .card-text {
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: rgba(255,255,255,0.6);
+    font-weight: 300;
+  }
+
+  /* ── COMPARISON ── */
+  .compare-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .compare-col {
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .compare-head {
+    padding: 16px 20px;
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  .compare-col.bad .compare-head { background: #CC2200; }
+  .compare-col.good .compare-head { background: var(--accent3); color: var(--ink); }
+  .compare-list {
+    list-style: none;
+    background: #fff;
+  }
+  .compare-list li {
+    padding: 13px 20px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--soft);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.5;
+    color: #333;
+    font-weight: 300;
+  }
+  .compare-list li:last-child { border-bottom: none; }
+  .compare-col.bad .compare-list li::before {
+    content: '✗';
+    color: #CC2200;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .compare-col.good .compare-list li::before {
+    content: '✓';
+    color: var(--accent3);
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  /* ── CHECKLIST ── */
+  .checklist {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #fff;
+    padding: 16px 18px;
+    border-radius: 6px;
+  }
+  .check-dot {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .check-item:nth-child(2) .check-dot { background: var(--accent2); }
+  .check-item:nth-child(3) .check-dot { background: var(--accent3); }
+  .check-item:nth-child(4) .check-dot { background: #9B59B6; }
+  .check-item:nth-child(5) .check-dot { background: #E67E22; }
+  .check-item:nth-child(6) .check-dot { background: var(--mid); }
+  .check-text {
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .check-sub {
+    font-size: 11.5px;
+    color: #888;
+    font-weight: 300;
+    margin-top: 2px;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--mid);
+    padding: 40px 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-brand {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .footer-brand span { color: var(--accent); }
+  .footer-tagline {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+    font-weight: 300;
+  }
+  .footer-cta {
+    text-align: right;
+  }
+  .cta-btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+    padding: 13px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .footer-url {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 8px;
+    font-weight: 300;
+  }
+
+  /* ── DIVIDER ── */
+  .divider-accent {
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 50%, var(--accent3) 100%);
+  }
+
+  /* ── SIDE BY SIDE ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 0;
+  }
+  .highlight-box {
+    background: var(--accent2);
+    border-radius: 8px;
+    padding: 28px 24px;
+    color: #fff;
+  }
+  .highlight-box .big-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1;
+    color: #fff;
+  }
+  .highlight-box p {
+    font-size: 13px;
+    line-height: 1.65;
+    color: rgba(255,255,255,0.75);
+    margin-top: 10px;
+    font-weight: 300;
+  }
+  .quote-box {
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 28px 24px;
+    border: 1px solid var(--soft);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .quote-mark {
+    font-family: 'Syne', sans-serif;
+    font-size: 60px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 0.7;
+    margin-bottom: 12px;
+  }
+  .quote-text {
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--ink);
+    font-weight: 300;
+  }
+  .quote-source {
+    font-size: 11px;
+    color: #999;
+    margin-top: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="brand-pill">WALSTARWEB</div>
+  <div class="tag">Web Design Infographic</div>
+  <h1>Why Your Website Is Your <em>Most Important</em> Sales Tool</h1>
+  <p class="header-sub">Everything your business needs to know about web design — and why getting it right changes everything.</p>
+</div>
+
+<div class="divider-accent"></div>
+
+<!-- STAT STRIP -->
+<div class="stat-strip">
+  <div class="stat-item">
+    <div class="stat-num">0.05s</div>
+    <div class="stat-label">Time to form first impression of your website</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">75%</div>
+    <div class="stat-label">of users judge credibility by web design alone</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">88%</div>
+    <div class="stat-label">won't return after a bad user experience</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">3×</div>
+    <div class="stat-label">more leads from a well-optimised website</div>
+  </div>
+</div>
+
+<!-- SECTION 1: 5 signs -->
+<div class="section">
+  <div class="section-label">Section 01</div>
+  <div class="section-title">5 Signs Your Website Is <span>Costing You Customers</span></div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-content">
+        <div class="step-title">It Takes More Than 3 Seconds to Load</div>
+        <div class="step-text">53% of mobile visitors leave a page that takes longer than 3 seconds to load. Every second of delay costs you conversions — and Google rankings.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-content">
+        <div class="step-title">It Doesn't Work on Mobile</div>
+        <div class="step-text">Over 60% of all web traffic now comes from mobile devices. If your site isn't mobile-first, you're invisible to the majority of your audience.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-content">
+        <div class="step-title">Visitors Can't Find What They Need in 5 Seconds</div>
+        <div class="step-text">If your navigation is confusing or your core message isn't clear immediately, visitors leave — and go straight to your competitor.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-content">
+        <div class="step-title">It Looks Outdated</div>
+        <div class="step-text">94% of first impressions are design-related. An old-looking website signals to customers that your business may not be trustworthy or current.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">05</div>
+      <div class="step-content">
+        <div class="step-title">No Clear Call to Action</div>
+        <div class="step-text">If visitors don't know what to do next — call, book, buy, contact — they won't do anything. Every page needs one clear next step.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 2: STATS -->
+<div class="section" style="background: var(--soft);">
+  <div class="section-label">Section 02</div>
+  <div class="section-title">The Numbers Behind <span>Great Web Design</span></div>
+  <div class="cards3">
+    <div class="card">
+      <span class="card-icon">💸</span>
+      <div class="card-num">200%</div>
+      <div class="card-title">ROI on Good UX</div>
+      <div class="card-text">Every $1 invested in UX design returns up to $100. Good design isn't an expense — it's a revenue driver.</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">🔍</span>
+      <div class="card-num">68%</div>
+      <div class="card-title">Start with Search</div>
+      <div class="card-text">68% of all online experiences begin on a search engine. Without SEO-ready design, your site simply won't be found.</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">📱</span>
+      <div class="card-num">61%</div>
+      <div class="card-title">Mobile Converts More</div>
+      <div class="card-text">61% of users are more likely to buy from a mobile-friendly site. Mobile optimisation directly impacts revenue.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 3: BEFORE / AFTER -->
+<div class="section">
+  <div class="section-label">Section 03</div>
+  <div class="section-title">Bad Website vs. <span>Walstarweb-Built Website</span></div>
+  <div class="compare-wrap">
+    <div class="compare-col bad">
+      <div class="compare-head">❌ Without Professional Design</div>
+      <ul class="compare-list">
+        <li>Slow load time — visitors bounce instantly</li>
+        <li>Not mobile-friendly — broken on phones</li>
+        <li>No SEO — invisible on Google</li>
+        <li>Confusing navigation — users give up</li>
+        <li>No clear calls to action — no conversions</li>
+        <li>Outdated look — damages brand trust</li>
+        <li>No analytics — flying blind</li>
+      </ul>
+    </div>
+    <div class="compare-col good">
+      <div class="compare-head">✓ With a Walstarweb Website</div>
+      <ul class="compare-list">
+        <li>Fast, optimised performance under 2s</li>
+        <li>Mobile-first design on every device</li>
+        <li>SEO-ready structure built from day one</li>
+        <li>Intuitive navigation that guides users</li>
+        <li>Strategic CTAs that convert visitors</li>
+        <li>Modern, credible brand presence</li>
+        <li>Analytics & reporting built in</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 4: QUOTE + STAT -->
+<div class="section" style="background: var(--soft);">
+  <div class="section-label">Section 04</div>
+  <div class="section-title">Design is the <span>Difference</span></div>
+  <div class="two-col">
+    <div class="highlight-box">
+      <div class="big-num">38%</div>
+      <p>of users will stop engaging with a website if the content or layout is unattractive. Your design is your first — and sometimes only — sales pitch.</p>
+    </div>
+    <div class="quote-box">
+      <div class="quote-mark">"</div>
+      <div class="quote-text">Design is not just what it looks like and feels like. Design is how it works.</div>
+      <div class="quote-source">— Steve Jobs</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 5: WALSTARWEB CHECKLIST -->
+<div class="section">
+  <div class="section-label">Section 05</div>
+  <div class="section-title">What Every <span>Walstarweb</span> Site Includes</div>
+  <div class="checklist">
+    <div class="check-item">
+      <div class="check-dot">⚡</div>
+      <div>
+        <div class="check-text">Speed Optimisation</div>
+        <div class="check-sub">Under 2s load time, compressed assets, fast hosting</div>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-dot">📱</div>
+      <div>
+        <div class="check-text">Mobile-First Design</div>
+        <div class="check-sub">Pixel-perfect on all screens and devices</div>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-dot">🔍</div>
+      <div>
+        <div class="check-text">SEO-Ready Structure</div>
+        <div class="check-sub">Proper meta tags, schema, sitemap from the start</div>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-dot">🎨</div>
+      <div>
+        <div class="check-text">Custom Brand Design</div>
+        <div class="check-sub">Tailored to your business — never a generic template</div>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-dot">🔒</div>
+      <div>
+        <div class="check-text">Security & SSL</div>
+        <div class="check-sub">SSL certificate, secure forms, protected data</div>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-dot">📊</div>
+      <div>
+        <div class="check-text">Analytics Integration</div>
+        <div class="check-sub">Google Analytics, Search Console, conversion tracking</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="divider-accent"></div>
+<div class="footer">
+  <div>
+    <div class="footer-brand">Walstar<span>Web</span></div>
+    <div class="footer-tagline">Professional Web Design That Works For Your Business</div>
+  </div>
+  <div class="footer-cta">
+    <div class="cta-btn">Get a Free Quote</div>
+    <div class="footer-url">www.walstarweb.com</div>
+  </div>
+</div>
+
+</body>
+</html>
